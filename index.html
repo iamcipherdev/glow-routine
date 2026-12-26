@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Glow routine</title>
+<meta name="claude:search" content="A daily food and sleep routine planner in Roman Urdu with a 7 day meal plan, snack ideas, water glasses and tap-to-tick tasks. Bright sticker style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: phone-first sticker board: day picker, timeline of the day, water, snacks */
+:root{--bg:#efe7ff;--card:#fffdf8;--ink:#20133a;--pink:#ff8fc7;--lime:#d5f75a;--sky:#9fe0ff;--on:#20133a;--mute:#5d5075}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170d2b;--card:#251843;--ink:#f6efff;--mute:#c0b2de;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#170d2b;--card:#251843;--ink:#f6efff;--mute:#c0b2de;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.35 "Patrick Hand",cursive}
+main{max-width:520px;margin:auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1,h2{font-family:"Caveat",cursive;margin:0;line-height:1;text-wrap:balance}
+h1{font-size:3.2rem;font-weight:800;letter-spacing:-.02em}
+h1 span{background:var(--lime);color:var(--on);padding:0 .15em;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+h2{font-size:1.35rem;margin-bottom:12px}
+p{margin:8px 0 0;color:var(--mute)}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--ink);background:var(--card)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{border-radius:12px;padding:10px 0;font-size:12px;font-weight:700;min-width:0}
+.days button[aria-pressed="true"]{background:var(--pink);color:var(--on)}
+.task{display:grid;grid-template-columns:52px 1fr 28px;gap:10px;align-items:center;width:100%;text-align:left;border-radius:16px;padding:12px;margin-top:8px}
+.task time{font-weight:700;font-variant-numeric:tabular-nums}
+.task b{display:block}
+.task small{display:block;color:var(--mute);font-size:14px}
+.tick{width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.task[aria-pressed="true"]{background:var(--lime);color:var(--on)}
+.task[aria-pressed="true"] small{color:var(--on)}
+.task[aria-pressed="true"] .tick{border-color:var(--on)}
+.water{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.water button{border-radius:8px 8px 18px 18px;height:52px;font-weight:700}
+.water button[aria-pressed="true"]{background:var(--sky);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:2px solid var(--ink);border-radius:99px;padding:5px 12px;background:var(--pink);color:var(--on)}
+.chips span:nth-child(3n+2){background:var(--lime)}
+.chips span:nth-child(3n){background:var(--sky)}
+.buddy{display:flex;gap:12px;align-items:center;margin-top:16px}
+.buddy svg{width:92px;flex:none;animation:bob 2.4s ease-in-out infinite}
+.buddy.yay svg{animation:spin .8s 2}
+.say{background:var(--card);border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px;font-weight:700;min-width:0}
+.bar{height:18px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card);margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .5s}
+.secret{background:var(--pink);color:var(--on);text-align:center}
+.secret p{color:var(--on);font-weight:700;font-size:17px}
+.shelf{display:flex;flex-wrap:wrap;gap:6px;font-size:30px;margin-top:8px}
+.bit{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+main{padding-block:24px 110px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;background:var(--card);border-top:2px solid var(--ink);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.tabs a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;font-size:12px;border:2px solid transparent;border-radius:14px;padding:6px 0}
+.tabs a span{display:block;font-size:22px}
+.tabs a[aria-current="page"]{background:var(--lime);color:var(--on);border-color:var(--on)}
+.turn{animation:turn .35s ease-out}
+@keyframes turn{from{transform:translateX(24px) rotate(1deg)}}
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 18%,transparent) 1.5px,transparent 1.5px);background-size:20px 20px}
+header{position:relative}
+.deco i{position:absolute;width:52px;right:4px;top:0;transform:rotate(14deg)}
+.deco i+i{width:40px;right:64px;top:54px;transform:rotate(-18deg)}
+h1{filter:drop-shadow(2px 3px 0 rgba(32,19,58,.25))}
+h1 span{border:4px solid #fff;outline:2px solid #20133a}
+.box{position:relative;border:6px solid #fff;outline:2px solid #20133a;box-shadow:5px 7px 0 rgba(32,19,58,.3);transform:rotate(-.6deg)}
+.box:nth-of-type(even){transform:rotate(.7deg)}
+.box::before{content:"";position:absolute;top:-17px;left:50%;width:84px;height:22px;margin-left:-42px;background:repeating-linear-gradient(45deg,#ff8fc7cc 0 7px,#ffd1e8cc 7px 14px);transform:rotate(-4deg)}
+.say,.chips span,.days button{box-shadow:0 0 0 3px #fff,2px 4px 0 3px rgba(32,19,58,.25)}
+.chips{gap:14px}
+.chips span:nth-child(odd){transform:rotate(-5deg)}
+.chips span:nth-child(even){transform:rotate(4deg)}
+.days{gap:8px}
+.shelf span{width:54px;height:54px;display:grid;place-items:center;background:#fff;border:2px solid #20133a;border-radius:50%;box-shadow:2px 4px 0 rgba(32,19,58,.25)}
+.shelf span:nth-child(odd){transform:rotate(-9deg)}
+.shelf span:nth-child(even){transform:rotate(8deg)}
+.tabs svg{width:34px;display:block;margin:auto}
+h1{font-size:4.2rem}h2{font-size:2rem}
+.task small{font-size:16px}
+.days button,.tabs a{font-size:15px}
+</style>
+<main>
+  <header><div class="deco" aria-hidden="true"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C2 27 6 9 17 9q5 0 7 6 2-6 7-6c11 0 15 18-7 32Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M24 41C2 27 6 9 17 9q5 0 7 6 2-6 7-6c11 0 15 18-7 32Z" fill="#ff8fc7" stroke="#20133a" stroke-width="3" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12 13 1.5-9.5 9 2.5 13L24 34l-11.5 6.5 2.500-13-9.500-9 13-1.5Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M24 5l5.5 12 13 1.5-9.5 9 2.5 13L24 34l-11.5 6.5 2.500-13-9.500-9 13-1.5Z" fill="#ffc94d" stroke="#20133a" stroke-width="3" stroke-linejoin="round"/></svg></i></div>
+    <h1>your <span>glow</span><br>routine</h1>
+    <div class="buddy" id="buddy">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Nimbu buddy"><path d="M50 8C78 8 94 30 94 52S76 94 50 94 6 76 6 52 22 8 50 8Z" fill="#d5f75a" stroke="#20133a" stroke-width="4"/><circle cx="36" cy="46" r="6" fill="#20133a"/><circle cx="64" cy="46" r="6" fill="#20133a"/><circle cx="24" cy="60" r="7" fill="#ff8fc7"/><circle cx="76" cy="60" r="7" fill="#ff8fc7"/><path id="mouth" d="M38 64Q50 74 62 64" fill="none" stroke="#20133a" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="say" id="say" aria-live="polite"></div>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <p id="count"></p>
+  </header>
+  <nav class="days" id="days" aria-label="Din chunein"></nav>
+  <section class="box"><h2 id="title">Aaj ka plan</h2><div id="list"></div></section>
+  <section class="box secret"><h2>Aaj ka secret 🎁</h2><p id="secret"></p></section>
+  <section class="box"><h2>Sticker shelf</h2><div class="shelf" id="shelf"></div><p id="shelfNote"></p></section>
+  <section class="box"><h2>Paani check 💧</h2><div class="water" id="water"></div><p>Din bhar thora thora piyo.</p></section>
+  <section class="box"><h2>Snack ideas</h2><div class="chips"><span>Kela</span><span>Saib</span><span>Malta</span><span>Khajoor</span><span>Bhune chanay</span><span>Mungphali</span><span>Dahi</span><span>Anda</span></div><p>Bhook lage to aur khao. Kisi cheez se allergy ho to wo chhor do.</p></section>
+  <section class="box"><h2>Zaroori baat</h2><p>Periods shuru na hue hon, ruk gaye hon ya be-qaida hon, to ammi ya kisi bari ke saath lady doctor ko zaroor dikhao.</p></section>
+</main>
+<nav class="tabs" aria-label="Pages"><a href="#home"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 7l18 15h-5v19H11V22Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M6 22L24 7l18 15h-5v19H11V22Z" fill="#ff8fc7" stroke="#20133a" stroke-width="3" stroke-linejoin="round"/></svg></span>Home</a><a href="#plan"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v30H8ZM8 20h32M16 6v9M32 6v9" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M8 11h32v30H8ZM8 20h32M16 6v9M32 6v9" fill="#9fe0ff" stroke="#20133a" stroke-width="3" stroke-linejoin="round"/></svg></span>Plan</a><a href="#khana"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36c0 11-8 17-18 17S6 35 6 24ZM17 18q-4-5 1-10M29 18q-4-5 1-10" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M6 24h36c0 11-8 17-18 17S6 35 6 24ZM17 18q-4-5 1-10M29 18q-4-5 1-10" fill="#ffc94d" stroke="#20133a" stroke-width="3" stroke-linejoin="round"/></svg></span>Khana</a><a href="#stickers"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12 13 1.5-9.5 9 2.5 13L24 34l-11.5 6.5 2.500-13-9.500-9 13-1.5Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M24 5l5.5 12 13 1.5-9.5 9 2.5 13L24 34l-11.5 6.5 2.500-13-9.500-9 13-1.5Z" fill="#d5f75a" stroke="#20133a" stroke-width="3" stroke-linejoin="round"/></svg></span>Stickers</a></nav>
+<script>
+const names=["Peer","Mangal","Budh","Jume­rat","Juma","Hafta","Itwar"];
+const short=["Peer","Mang","Budh","Jume","Juma","Haft","Itwr"];
+const meals=[
+["Anda, paratha, doodh","Daal chawal, dahi","Chicken, roti"],
+["Daliya, doodh, kela","Aloo sabzi, roti, dahi","Lobia chawal"],
+["Omelette, roti, lassi","Chicken pulao, raita","Palak, roti"],
+["Paratha, dahi, anda","Chanay, roti, salad","Keema matar, roti"],
+["Anda, toast, doodh","Biryani, raita","Daal, roti"],
+["Chanay, paratha, lassi","Sabzi gosht, roti","Khichri, dahi"],
+["Halwa puri (ghar ki) ya anda paratha","Kaleji ya gosht, roti","Mix sabzi, roti, dahi"]];
+const now=new Date(), today=(now.getDay()+6)%7;
+let day=today, state={};
+const key=d=>{const x=new Date(now);x.setDate(now.getDate()-today+d);return "glow-"+x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()};
+function load(){state={t:{},w:0};try{const s=JSON.parse(localStorage.getItem(key(day)));if(s&&s.t)state=s}catch(e){}}
+function save(){try{localStorage.setItem(key(day),JSON.stringify(state))}catch(e){}}
+function el(tag,html,on,pressed){const b=document.createElement(tag);b.type="button";b.innerHTML=html;b.onclick=on;b.setAttribute("aria-pressed",pressed);return b}
+function render(focus){
+  const m=meals[day];
+  const tasks=[["6:30","Good morning","Uth kar paani"],["7:00","Nashta",m[0]],["10:30","Snack","Phal, chanay ya nuts"],["1:30","Dopahar",m[1]],["3:00","Chill time","Thora aaram"],["5:00","Snack + move","Phal, phir 30 min khel ya walk"],["8:00","Raat ka khana",m[2]],["9:30","Doodh","Ek glass"],["10:00","Sleep mode","Phone band, so jao"]];
+  days.replaceChildren(...short.map((n,i)=>el("button",n,()=>{day=i;load();render(["days",i])},i===day)));
+  title.textContent=day===today?"Aaj ka plan":names[day]+" ka plan";
+  list.replaceChildren(...tasks.map((t,i)=>{const done=!!state.t[i];const b=el("button",`<time>${t[0]}</time><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="tick">${done?"✓":""}</span>`,()=>{state.t[i]=!done;save();render(["list",i])},done);b.className="task";return b}));
+  water.replaceChildren(...Array.from({length:8},(_,i)=>el("button",i+1,()=>{state.w=state.w===i+1?i:i+1;save();render(["water",i])},i<state.w)));
+  extras(tasks.length);
+  if(focus)document.getElementById(focus[0]).children[focus[1]].focus({preventScroll:true});
+}
+const days=document.getElementById("days"),list=document.getElementById("list"),water=document.getElementById("water"),title=document.getElementById("title");
+const lines=["Main Nimbu hoon. Nashta skip kiya to main khatta ho jaunga 🍋","Paani piyo bestie, tum pauda nahi ho magar phir bhi 🌱","Phone ko bhi neend chahiye. Haan, wo tumhara bacha hai 📵","Ammi ne khana diya? Red flag nahi, green flag hai 💚","Anda is the main character today 🥚","Chai ko khane se thora door rakho, unka break chal raha hai ☕","Aaj ka vibe: fed, hydrated, unbothered ✨"];
+const secrets=["Dare: ammi ko bina wajah thank you bolo 🫶","Joke: anda school kyun nahi gaya? Ubal raha tha 🥚","Dare: apna favourite gaana laga kar 2 minute nacho 💃","Joke: kele ne doctor ko kyun bulaya? Theek se peel nahi ho raha tha 🍌","Dare: ek cheez likho jo aaj achi lagi 📝","Dare: kisi dost ko sirf tareef wala message bhejo 💌","Joke: dahi itni cool kyun hai? Fridge mein rehti hai 😎"];
+const stickers=["🦋","🍓","🌈","🐸","🌸","🍉","⭐"];
+let won=[];try{const w=JSON.parse(localStorage.getItem("glow-stickers"));if(Array.isArray(w))won=w}catch(e){}
+function extras(total){
+  const n=Object.values(state.t).filter(Boolean).length, need=6, open=n>=need;
+  fill.style.width=n/total*100+"%";
+  count.textContent=n+" / "+total+" done";
+  say.textContent=open?"SLAY! Secret khul gaya, Home pe dekho 👀":n?"Oho, chal raha hai! Aur karo 😌":lines[day];
+  secret.textContent=open?secrets[day]:"Locked 🔒 "+(need-n)+" aur kaam tick karo";
+  const id=key(day);
+  if(open&&day===today&&!won.includes(id)){won.push(id);try{localStorage.setItem("glow-stickers",JSON.stringify(won))}catch(e){}party()}
+  shelf.replaceChildren(...won.map((_,i)=>{const x=document.createElement("span");x.textContent=stickers[i%stickers.length];return x}));
+  shelfNote.textContent=won.length?"Tumhare stickers. Ye kabhi wapas nahi liye jate.":"Aaj 6 kaam karo aur pehla sticker jeeto.";
+}
+function party(){
+  buddy.classList.add("yay");setTimeout(()=>buddy.classList.remove("yay"),1700);
+  for(let i=0;i<28;i++){const b=document.createElement("span");b.className="bit";b.textContent=stickers[i%7];b.style.left=Math.random()*92+"vw";b.style.animationDelay=Math.random()*.6+"s";document.body.append(b);setTimeout(()=>b.remove(),3200)}
+}
+const [buddy,say,fill,count,secret,shelf,shelfNote]=["buddy","say","fill","count","secret","shelf","shelfNote"].map(i=>document.getElementById(i));
+load();render();
+const blocks=[...document.querySelector("main").children];
+["home","plan","plan","home","stickers","khana","khana","home"].forEach((p,i)=>blocks[i].dataset.page=p);
+function page(){
+  const h=location.hash.slice(1), cur=["plan","khana","stickers"].includes(h)?h:"home";
+  blocks.forEach(b=>{b.hidden=b.dataset.page!==cur;b.classList.remove("turn");if(!b.hidden){void b.offsetWidth;b.classList.add("turn")}});
+  document.querySelectorAll(".tabs a").forEach(a=>a.hash==="#"+cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange",page);page();
+</script>
+
+</body></html>
